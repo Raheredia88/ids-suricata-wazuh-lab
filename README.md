@@ -1,29 +1,27 @@
-# IDS Laboratory – Suricata + Wazuh
+# IDS Laboratory – Suricata & Wazuh Integration
 
-This repository contains a cybersecurity laboratory implementing a **Network Intrusion Detection System (IDS)** using **Suricata**, deployed with **Docker**, and integrated with the **Wazuh SIEM** platform.
+This repository contains the implementation of a laboratory for an Intrusion Detection System (IDS) using **Suricata**, **Docker**, and **Wazuh (SIEM)**.
 
-## Laboratory Architecture
-The environment simulates a controlled network with:
-- Attacker container (Kali Linux)
-- Web server container (Nginx)
-- IDS engine (Suricata)
-- SIEM platform (Wazuh)
+## 🎯 Objective
+To demonstrate the detection of suspicious and malicious network traffic using Suricata and the integration of IDS alerts into a SIEM platform (Wazuh) for centralized analysis and visualization.
 
-All services communicate over a private Docker network.
+## 🧱 Laboratory Architecture
+The laboratory environment is composed of:
+- **Attacker container:** Kali Linux
+- **Target server:** Nginx
+- **IDS engine:** Suricata (offline PCAP analysis)
+- **SIEM platform:** Wazuh
 
-## Detection Workflow
-1. Network traffic is generated between attacker and server.
-2. Traffic is captured into PCAP files.
-3. Suricata analyzes traffic offline using Emerging Threats rules.
-4. Alerts are generated in `eve.json`.
-5. Wazuh ingests and correlates IDS alerts.
+All components are deployed using Docker and communicate through a private Docker network.
 
-## Technologies Used
+## ⚙️ Technologies Used
 - Docker & Docker Compose
 - Suricata IDS
 - Emerging Threats Open rules
 - Wazuh SIEM
+- Nmap
+- PCAP traffic analysis
 
-## Academic Context
-This project was developed as part of a cybersecurity monitoring and threat detection course.
-
+## 🚀 How to Run the Lab
+```bash
+docker-compose up -d
