@@ -1,0 +1,8 @@
+# IDS rules (too large / may contain signatures)
+rules/suricata.rules
+
+# Logs
+*.log
+eve.json
+suricata/logs/
+
