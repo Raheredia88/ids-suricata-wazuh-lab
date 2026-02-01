@@ -1,0 +1,21 @@
+services:
+  nginx:
+    image: nginx:stable
+    container_name: ids-nginx
+    networks:
+      - labnet
+    ports:
+      - "8088:80"
+
+  attacker:
+    image: kalilinux/kali-rolling:latest
+    container_name: ids-attacker
+    tty: true
+    stdin_open: true
+    networks:
+      - labnet
+
+networks:
+  labnet:
+    driver: bridge
+
